@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="customers-page">
+
+    <h1>👥 Customer Details</h1>
+    <p>View customer booking information</p>
+
+    <div class="customers-table-box">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Customer Name</th>
+                    <th>Total Bookings</th>
+                    <th>Destinations Booked</th>
+                    <th>Total Amount Spent</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for customer in customers %}
+                <tr>
+                    <td>{{ customer.name }}</td>
+                    <td>{{ customer.total_bookings }}</td>
+                    <td>{{ customer.destinations }}</td>
+                    <td>₹{{ "%.2f"|format(customer.total_spent) }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="4">No customers found</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    </div>
+
+    <a class="back-button" href="/agent-dashboard">
+        ← Back to Agent Dashboard
+    </a>
+
+</div>
+
+<style>
+.customers-page {
+    max-width: 1150px;
+    margin: 60px auto;
+    padding: 20px;
+    text-align: center;
+}
+
+.customers-page h1 {
+    color: #006457;
+    margin-bottom: 5px;
+}
+
+.customers-table-box {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    margin-top: 30px;
+    overflow-x: auto;
+    box-shadow: 0 4px 15px #00000010;
+}
+
+.customers-table-box table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.customers-table-box th {
+    background: #006457;
+    color: white;
+    padding: 15px;
+}
+
+.customers-table-box td {
+    padding: 15px;
+    border-bottom: 1px solid #ddd;
+}
+
+.customers-table-box tbody tr:hover {
+    background: #eef9f7;
+}
+
+.back-button {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 12px 22px;
+    background: #006457;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+}
+</style>
+
+{% endblock %}

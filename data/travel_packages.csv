@@ -1,0 +1,11 @@
+id,destination,state,days,price,hotel,room_type,meals,pickup_drop,refund_policy
+1,Goa,Goa,3,7000,Goa Beach Stay,Deluxe,Breakfast,Yes,80 percent refund before 15 days
+2,Munnar,Kerala,4,9000,Munnar Hill Resort,Deluxe,Breakfast and Dinner,Yes,50 percent refund before 7 days
+3,Agra,Uttar Pradesh,2,5000,Agra Comfort Inn,Standard,Breakfast,Yes,80 percent refund before 15 days
+4,Ooty,Tamil Nadu,3,6000,Ooty Green Stay,Standard,Breakfast,Yes,50 percent refund before 7 days
+5,Kodaikanal,Tamil Nadu,3,6500,Kodai Lake View,Deluxe,Breakfast,Yes,80 percent refund before 15 days
+6,Manali,Himachal Pradesh,5,15000,Manali Snow Resort,Deluxe,Breakfast and Dinner,Yes,50 percent refund before 7 days
+7,Jaipur,Rajasthan,3,8000,Jaipur Heritage Stay,Standard,Breakfast,Yes,80 percent refund before 15 days
+8,Alleppey,Kerala,2,5500,Alleppey Backwater Stay,Deluxe,Breakfast,Yes,50 percent refund before 7 days
+9,Mysore,Karnataka,2,4500,Mysore Palace Stay,Standard,Breakfast,Yes,80 percent refund before 15 days
+10,Coorg,Karnataka,3,7500,Coorg Coffee Resort,Deluxe,Breakfast and Dinner,Yes,50 percent refu

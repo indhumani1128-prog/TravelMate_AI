@@ -1,0 +1,60 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="package-form-container">
+
+    <div class="package-form-header">
+        <h1>✈ Add New Travel Package</h1>
+        <p>Create exciting travel packages for customers</p>
+    </div>
+
+    <form method="POST" action="/add-package"
+          class="package-form">
+
+        <label>Package Name</label>
+        <input type="text"
+               name="package_name"
+               placeholder="Example: Ooty Holiday Package"
+               required>
+
+        <label>Destination</label>
+        <input type="text"
+               name="destination"
+               placeholder="Example: Ooty"
+               required>
+
+        <label>Package Price (₹)</label>
+        <input type="number"
+               name="price"
+               placeholder="Example: 6000"
+               min="0"
+               step="0.01"
+               required>
+
+        <label>Duration</label>
+        <input type="text"
+               name="duration"
+               placeholder="Example: 3 Days / 2 Nights"
+               required>
+
+        <label>Package Description</label>
+        <textarea name="description"
+                  rows="4"
+                  placeholder="Enter package details"></textarea>
+
+        <button type="submit" class="package-submit-btn">
+            + Add Travel Package
+        </button>
+
+    </form>
+
+    <a href="/agent-dashboard"
+       class="package-back-link">
+        ← Back to Agent Dashboard
+    </a>
+
+</div>
+
+{% endblock %}

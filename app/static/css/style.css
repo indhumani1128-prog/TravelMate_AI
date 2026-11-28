@@ -1,0 +1,891 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f8fa;
+}
+
+/* Navigation Bar */
+
+.navbar {
+    background: #075e54;
+    color: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+/* Hero Section */
+
+.hero {
+    min-height: 420px;
+    background:
+        linear-gradient(#0005, #0007),
+        url("https://images.unsplash.com/photo-1500534623283-312aade485b7?w=1600");
+
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    padding: 30px;
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 19px;
+    margin-bottom: 30px;
+}
+
+.hero-btn {
+    background: #ff9800;
+    color: white;
+    padding: 14px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+/* Destinations */
+
+.destinations {
+    padding: 55px 7%;
+    text-align: center;
+}
+
+.destination-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.card {
+    background: white;
+    width: 290px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px #0002;
+}
+
+.card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+.card h3 {
+    margin: 15px 0 8px;
+}
+
+.card p {
+    padding-bottom: 20px;
+    color: #666;
+}
+
+/* Travel Planner */
+
+.planner {
+    background: #e7f4f1;
+    text-align: center;
+    padding: 55px 20px;
+}
+
+.planner form {
+    margin-top: 25px;
+}
+
+.planner input {
+    padding: 14px;
+    margin: 8px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.planner button {
+    padding: 14px 25px;
+    background: #075e54;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+footer {
+    background: #075e54;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+@media (max-width: 600px) {
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .hero h1 {
+        font-size: 28px;
+    }
+
+    .planner input {
+        width: 90%;
+    }
+}
+/* International Travel Cards */
+
+.international-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.international-grid .international-card {
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    padding: 15px;
+    margin: 0 !important;
+    text-align: center;
+    min-width: 0;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.international-card img {
+    width: 100%;
+    max-width: 350px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+@media (max-width: 900px) {
+    .international-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .international-grid {
+        grid-template-columns: 1fr;
+    }
+}
+.ai-answer {
+    max-width: 900px;
+    margin: 25px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 12px;
+    text-align: left;
+    line-height: 1.8;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+}
+
+.ai-answer h1,
+.ai-answer h2,
+.ai-answer h3 {
+    color: #08665c;
+    margin: 20px 0 10px;
+}
+
+.ai-answer p {
+    margin-bottom: 15px;
+}
+
+.ai-answer ul,
+.ai-answer ol {
+    padding-left: 25px;
+    margin-bottom: 15px;
+}
+
+.ai-answer li {
+    margin-bottom: 8px;
+}
+.ai-answer {
+    max-width: 850px;
+    margin: 25px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 12px;
+    text-align: left;
+    line-height: 1.8;
+    overflow-wrap: break-word;
+}
+
+.ai-answer h1,
+.ai-answer h2,
+.ai-answer h3 {
+    margin: 20px 0 10px;
+}
+
+.ai-answer p {
+    margin-bottom: 15px;
+}
+
+.ai-answer ul,
+.ai-answer ol {
+    padding-left: 30px;
+    margin-bottom: 15px;
+}
+
+/* Floating Chatbot */
+
+#chat-toggle {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 60px;
+    height: 60px;
+    border: none;
+    border-radius: 50%;
+    background: #075e54;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+    z-index: 1000;
+}
+
+.chat-window {
+    display: none;
+    flex-direction: column;
+    position: fixed;
+    bottom: 95px;
+    right: 25px;
+    width: 350px;
+    max-width: calc(100vw - 40px);
+    height: 450px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 5px 25px #0003;
+    overflow: hidden;
+    z-index: 1000;
+}
+
+.chat-header {
+    background: #075e54;
+    color: white;
+    padding: 18px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.chat-header button {
+    background: transparent;
+    color: white;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 15px;
+}
+
+.bot-message,
+.user-message {
+    padding: 12px;
+    margin-bottom: 12px;
+    border-radius: 12px;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.bot-message {
+    background: #eef2f6;
+}
+
+.user-message {
+    background: #dcfce7;
+    margin-left: 35px;
+}
+
+.chat-input-area {
+    display: flex;
+    padding: 12px;
+    gap: 8px;
+}
+
+.chat-input-area input {
+    flex: 1;
+    min-width: 0;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+}
+
+.chat-input-area button {
+    background: #075e54;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    cursor: pointer;
+}
+/* Floating Chatbot */
+#chat-toggle {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 60px;
+    height: 60px;
+    border: none;
+    border-radius: 50%;
+    background: #006457;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+    z-index: 1000;
+}
+
+#chat-window {
+    display: none;
+    position: fixed;
+    bottom: 95px;
+    right: 25px;
+    width: 420px;
+    max-width: calc(100vw - 30px);
+    height: 550px;
+    background: #f8fbff;
+    border-radius: 22px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.20);
+    padding: 15px;
+    z-index: 1000;
+    flex-direction: column;
+}
+
+.chat-header {
+    background: linear-gradient(135deg, #006457, #00a896);
+    color: white;
+    padding: 18px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.chat-header button {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+#chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 15px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.bot-message,
+.user-message {
+    padding: 13px 15px;
+    border-radius: 15px;
+    max-width: 85%;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.bot-message {
+    background: #f0f2f5;
+    align-self: flex-start;
+}
+
+.user-message {
+    background: #dcfce7;
+    align-self: flex-end;
+}
+
+#chat-form {
+    display: flex;
+    gap: 8px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    padding: 8px;
+}
+
+#chat-input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    padding: 8px;
+}
+
+#chat-form button {
+    border: none;
+    background: none;
+    color: #006457;
+    font-size: 23px;
+    cursor: pointer;
+}
+.bot-message h1,
+.bot-message h2,
+.bot-message h3 {
+    margin: 10px 0 6px;
+    font-weight: bold;
+}
+
+.bot-message p {
+    margin: 6px 0;
+    line-height: 1.6;
+}
+
+.bot-message ul,
+.bot-message ol {
+    padding-left: 22px;
+    margin: 8px 0;
+}
+
+.bot-message li {
+    margin-bottom: 5px;
+}
+
+.bot-message strong {
+    font-weight: bold;
+}
+/* Modern TravelMate AI Chatbot */
+
+#chat-window {
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid #d9eee9;
+    background: #f8fbfa;
+}
+
+.chat-header {
+    background: linear-gradient(135deg, #006457, #00a896);
+    border-radius: 0;
+    padding: 18px;
+    flex-shrink: 0;
+}
+
+#chat-messages {
+    padding: 18px;
+    background: #f8fbfa;
+    min-height: 0;
+}
+
+.bot-message {
+    background: #ffffff;
+    color: #243b38;
+    border: 1px solid #e2eeeb;
+    border-radius: 18px 18px 18px 5px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+.user-message {
+    background: linear-gradient(135deg, #006457, #00a896);
+    color: white;
+    border-radius: 18px 18px 5px 18px;
+}
+
+#chat-form {
+    background: white;
+    padding: 12px;
+    border: none;
+    border-top: 1px solid #e2eeeb;
+    border-radius: 0;
+    flex-shrink: 0;
+}
+
+#chat-input {
+    background: #f3f8f7;
+    border-radius: 12px;
+}
+
+#chat-form button {
+    background: #006457;
+    color: white;
+    border-radius: 12px;
+    padding: 8px 12px;
+}
+
+#chat-form button:hover {
+    background: #00a896;
+}
+.travel-ai-icon {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 50%;
+}
+/* Small Circular AI Chatbot Icon */
+
+#chat-toggle {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+
+    width: 60px;
+    height: 60px;
+    padding: 5px;
+
+    border-radius: 50%;
+    border: none;
+    background: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+    cursor: pointer;
+    z-index: 1000;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+#chat-toggle .travel-ai-icon {
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+
+    object-fit: contain;
+    border-radius: 50%;
+    display: block;
+}
+
+#chat-toggle:hover {
+    transform: scale(1.08);
+    transition: 0.3s;
+}
+/* TravelMate AI Chatbot Icon */
+
+#chat-toggle {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 70px;
+    height: 70px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+    z-index: 1000;
+    overflow: hidden;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+}
+
+#chat-toggle .travel-ai-icon {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+}
+
+#chat-toggle:hover {
+    transform: scale(1.08);
+    transition: transform 0.3s ease;
+}
+
+/* TravelMate AI User Dashboard */
+
+.dashboard-container {
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 25px;
+    text-align: center;
+}
+
+.dashboard-container h1 {
+    color: #006457;
+    margin-bottom: 15px;
+}
+
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.dashboard-card {
+    background: white;
+    padding: 30px 20px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-6px);
+}
+
+.dashboard-card h2 {
+    color: #006457;
+    font-size: 21px;
+}
+
+.dashboard-card p {
+    margin: 18px 0;
+    line-height: 1.6;
+}
+
+.dashboard-card a {
+    display: inline-block;
+    padding: 11px 20px;
+    background: #006457;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+.dashboard-card a:hover {
+    background: #004d43;
+}
+
+.agent-card {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    text-decoration: none;
+    color: black;
+    min-width: 210px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+
+.agent-card:hover {
+    background: #006457;
+    color: white;
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.agent-card h3 {
+    margin-bottom: 8px;
+}
+
+/* Modern Travel Package Form */
+
+.package-form-container {
+    max-width: 650px;
+    margin: 50px auto;
+    padding: 40px;
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.12);
+}
+
+.package-form-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.package-form-header h1 {
+    color: #006457;
+    font-size: 28px;
+}
+
+.package-form-header p {
+    color: #777;
+    margin-top: 10px;
+}
+
+.package-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.package-form label {
+    font-weight: 600;
+    color: #333;
+}
+
+.package-form input,
+.package-form textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    font-size: 15px;
+    font-family: inherit;
+    background: #f8fafc;
+}
+
+.package-form input:focus,
+.package-form textarea:focus {
+    border-color: #006457;
+    outline: 2px solid rgba(0,100,87,0.15);
+}
+
+.package-submit-btn {
+    background: #006457;
+    color: white;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: background 0.2s;
+}
+
+.package-submit-btn:hover {
+    background: #008575;
+}
+
+.package-back-link {
+    display: block;
+    text-align: center;
+    margin-top: 25px;
+    color: #006457;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+@media (max-width: 700px) {
+    .package-form-container {
+        margin: 20px 12px;
+        padding: 24px;
+    }
+}
+
+.destination-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+.destination-link .card {
+    cursor: pointer;
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.destination-link .card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.destination-link .card span {
+    display: inline-block;
+    margin: 12px 0;
+    color: #00796b;
+    font-weight: bold;
+}
+/* Compact Chatbot Design */
+
+.chat-window {
+    width: 320px;
+    height: 400px;
+    max-height: calc(100vh - 110px);
+    font-size: 13px;
+}
+
+.chat-header {
+    padding: 10px 12px;
+    font-size: 15px;
+}
+
+.chat-messages {
+    padding: 8px;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+.bot-message,
+.user-message {
+    padding: 8px;
+    margin-bottom: 6px;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.bot-message {
+    white-space: normal;
+}
+
+.bot-message p {
+    margin: 4px 0;
+}
+
+.bot-message ul,
+.bot-message ol {
+    margin: 4px 0;
+    padding-left: 18px;
+}
+
+.bot-message li {
+    margin: 3px 0;
+    padding: 0;
+}
+
+.chat-input-area {
+    padding: 8px;
+    gap: 6px;
+}
+
+.chat-input-area input {
+    padding: 8px;
+    font-size: 13px;
+}
+/* TravelMate AI Footer */
+
+.travel-footer {
+    background: #095b53;
+    color: white;
+    padding: 35px 8% 15px;
+    text-align: left;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 30px;
+}
+
+.travel-footer h3 {
+    color: #ffd166;
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.travel-footer p {
+    font-size: 15px;
+    line-height: 1.8;
+    margin: 5px 0;
+    color: white;
+}
+
+.footer-bottom {
+    border-top: 1px solid #ffffff50;
+    margin-top: 25px;
+    padding-top: 15px;
+    text-align: center;
+    font-size: 14px;
+}

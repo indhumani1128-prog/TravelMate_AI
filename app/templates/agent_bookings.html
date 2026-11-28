@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div style="max-width:1200px; margin:50px auto; padding:20px;">
+
+    <h1 style="text-align:center; color:#006457;">
+        📋 Customer Bookings
+    </h1>
+
+    <p style="text-align:center;">
+        View all customer travel bookings
+    </p>
+
+    <div style="background:white; padding:20px;
+                border-radius:15px; overflow-x:auto;">
+
+        <table style="width:100%; border-collapse:collapse; text-align:center;">
+
+            <thead style="background:#006457; color:white;">
+                <tr>
+                    <th>Booking ID</th>
+                    <th>Name</th>
+                    <th>Destination</th>
+                    <th>Travel Date</th>
+                    <th>Travellers</th>
+                    <th>Total Amount</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for booking in bookings %}
+                <tr>
+    <td>{{ booking['Booking ID'] }}</td>
+    <td>{{ booking['Name'] }}</td>
+    <td>{{ booking['Destination'] }}</td>
+    <td>{{ booking['Travel Date'] }}</td>
+    <td>{{ booking['Travellers'] }}</td>
+    <td>₹{{ booking['Total Amount'] }}</td>
+    <td>Recorded</td>
+</tr>
+                {% else %}
+                <tr>
+                    <td colspan="7">No bookings found</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <p style="text-align:center; margin-top:30px;">
+        <a href="/agent-dashboard">
+            ← Back to Agent Dashboard
+        </a>
+    </p>
+
+</div>
+
+<style>
+    th, td {
+        padding: 14px;
+        border-bottom: 1px solid #ddd;
+    }
+
+    tbody tr:hover {
+        background: #eef9f7;
+    }
+</style>
+
+{% endblock %}

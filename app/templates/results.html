@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section style="padding:40px; text-align:center;">
+
+    <h1>Travel Search Results</h1>
+
+    <h3>Budget: ₹{{ budget if budget is not none else 'All' }}</h3>
+
+    {% for p in packages %}
+
+    <div style="border:1px solid gray;
+            padding:20px;
+            margin:15px;
+            border-radius:10px;">
+     <img
+        src="{{ url_for('static', filename='images/' + p.destination|lower + '.jpg') }}"
+        alt="{{ p.destination }}"
+        width="300"
+        height="200"
+        style="object-fit:cover; border-radius:10px;"
+    >
+
+        <h2>{{ p.destination }}</h2>
+        <p>State: {{ p.state }}</p>
+        <p>Days: {{ p.days }}</p>
+        <p>Price: ₹{{ p.price }}</p>
+
+<p>Hotel: {{ p.hotel }}</p>
+<p>Room Type: {{ p.room_type }}</p>
+<p>Meals: {{ p.meals }}</p>
+<p>Pickup & Drop: {{ p.pickup_drop }}</p>
+<p>Refund Policy: {{ p.refund_policy }}</p>
+<a href="{{ url_for('booking', destination=p.destination) }}">
+    <button style="background:green; color:white;
+                   padding:12px 25px; border:none;
+                   border-radius:8px; cursor:pointer;">
+        Book Now
+    </button>
+</a>
+
+    </div>
+
+    {% else %}
+
+    <p>No packages available for this budget.</p>
+
+    {% endfor %}
+
+    <a href="/">Back to Home</a>
+
+</section>
+
+{% endblock %}

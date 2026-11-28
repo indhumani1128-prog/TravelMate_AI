@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section style="text-align:center; padding:40px;">
+
+    <h1>Travel Booking Form</h1>
+    <h2>Destination: {{ destination }}</h2>
+
+    <form method="POST">
+
+        <p>
+            <input type="text" name="name"
+                   placeholder="Enter Your Name" required>
+        </p>
+
+        <p>
+            <input type="date" name="travel_date" required>
+        </p>
+
+        <p>
+            <input type="number" name="travellers"
+                   min="1" placeholder="Number of Travellers" required>
+        </p>
+
+        <button type="submit"
+                style="background:green; color:white;
+                       padding:12px 25px; border:none;
+                       border-radius:8px;">
+            Confirm Demo Booking
+        </button>
+
+    </form>
+
+</section>
+
+{% endblock %}

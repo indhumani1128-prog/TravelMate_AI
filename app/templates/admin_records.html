@@ -1,0 +1,65 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div style="max-width:1100px; margin:40px auto;
+            padding:20px;">
+
+    <h2>{{ title }}</h2>
+
+    <div style="overflow-x:auto;">
+
+        <table style="width:100%;
+                      border-collapse:collapse;
+                      background:white;">
+
+            {% if records %}
+
+            <tr style="background:#006457;
+                       color:white;">
+
+                {% for column in records[0].keys() %}
+                    <th style="padding:12px;">
+                        {{ column }}
+                    </th>
+                {% endfor %}
+
+            </tr>
+
+            {% for record in records %}
+
+            <tr>
+                {% for column in records[0].keys() %}
+                    <td style="padding:12px;
+                               border-bottom:1px solid #ddd;">
+                        {{ record[column] }}
+                    </td>
+                {% endfor %}
+            </tr>
+
+            {% endfor %}
+
+            {% else %}
+
+            <tr>
+                <td style="padding:20px;">
+                    No records found.
+                </td>
+            </tr>
+
+            {% endif %}
+
+        </table>
+
+    </div>
+
+    <p style="margin-top:25px;">
+        <a href="/admin-dashboard">
+            ← Back to Admin Dashboard
+        </a>
+    </p>
+
+</div>
+
+{% endblock %}

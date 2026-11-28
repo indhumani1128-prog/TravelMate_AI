@@ -1,0 +1,26 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div style="max-width:900px; margin:60px auto;
+            padding:35px; background:white;
+            border-radius:12px; text-align:center;">
+
+    <h1>{{ title }}</h1>
+
+    <p style="margin:20px 0;">{{ message }}</p>
+
+    <a href="/agent-dashboard"
+       style="display:inline-block;
+              background:#006457;
+              color:white;
+              padding:12px 22px;
+              border-radius:8px;
+              text-decoration:none;">
+        ← Back to Agent Dashboard
+    </a>
+
+</div>
+
+{% endblock %}

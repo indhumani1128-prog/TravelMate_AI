@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>TravelMate AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <h2>✈ TravelMate AI</h2>
+
+ 
+<div class="nav-links">
+    <a href="/">Home</a>
+    <a href="#planner">Plan Trip</a>
+    <a href="/chatbot">🤖 AI Chatbot</a>    
+   {% if session.get('user_id') %}
+    <a href="{{ url_for('logout') }}">Logout</a>
+{% else %}
+    <a href="/login">Login</a>
+    <a href="/register">Register</a>
+{% endif %}
+</div>
+       
+    </nav>
+
+    {% block content %}
+    {% endblock %}
+
+    <footer class="travel-footer">
+
+    <div class="footer-grid">
+
+        <div>
+            <h3>✈ TravelMate AI</h3>
+            <p>Smart Travel Planning Application</p>
+            <p>Indian & International Trips</p>
+        </div>
+
+        <div>
+            <h3>Contact Us</h3>
+            <p>📍 Thanjavur, Tamil Nadu, India</p>
+            <p>📞 +91 XXXXX XXXXX</p>
+            <p>✉ support@example.com</p>
+        </div>
+
+        <div>
+            <h3>Customer Support</h3>
+            <p>Booking Assistance</p>
+            <p>Cancellation & Refund</p>
+            <p>Travel Enquiries</p>
+        </div>
+
+        <div>
+            <h3>Working Hours</h3>
+            <p>Monday - Saturday</p>
+            <p>9:00 AM - 6:00 PM</p>
+            <p>Sunday - Holiday</p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 TravelMate AI | All Rights Reserved
+    </div>
+
+</footer>
+
+<!-- Floating AI Chatbot -->
+<button id="chat-toggle" type="button" onclick="toggleChat()">
+    <img
+        src="{{ url_for('static', filename='images/travel_ai_icon.png') }}"
+        alt="AI Chatbot"
+        class="travel-ai-icon"
+    >
+</button>
+
+<div id="chat-window">
+    <div class="chat-header">
+        <span>✈️ AI Travel Assistant</span>
+        <button type="button" onclick="toggleChat()">×</button>
+    </div>
+
+    <div id="chat-messages">
+        <div class="bot-message">
+            Hi! 👋 Where would you like to travel?
+        </div>
+    </div>
+
+    <form id="chat-form">
+        <input
+            type="text"
+            id="chat-input"
+            placeholder="Ask your travel question..."
+            required
+        >
+        <button type="submit">➤</button>
+    </form>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
+
+<script src="{{ url_for('static', filename='js/chatbot.js') }}"></script>
+
+</body>
+</html>

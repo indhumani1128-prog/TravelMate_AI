@@ -1,0 +1,30 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<section style="text-align:center; padding:40px;">
+
+    <h1>Demo Booking Confirmed!</h1>
+
+    <h3>Booking ID: {{ booking_id }}</h3>
+
+    <p>Name: {{ name }}</p>
+
+    <p>Destination: {{ destination }}</p>
+
+    <p>Travel Date: {{ travel_date }}</p>
+
+    <p>Travellers: {{ travellers }}</p>
+
+    <p>Price per Person: ₹{{ price }}</p>
+
+    <h2>Total Amount: ₹{{ total_amount }}</h2>
+
+    <p>This is a demo booking only.</p>
+
+    <a href="/">Back to Home</a>
+
+</section>
+
+{% endblock %}

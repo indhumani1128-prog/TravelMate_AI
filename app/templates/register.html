@@ -1,0 +1,53 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div style="max-width:400px; margin:60px auto;
+            padding:30px; background:white;
+            border-radius:12px; text-align:center;
+            box-shadow:0 4px 15px #ccc;">
+
+    <h2>✈ TravelMate AI Register</h2>
+
+    <form method="POST" action="/register">
+
+        <input type="text" name="name"
+               placeholder="Full Name" required
+               style="width:100%; padding:12px; margin:10px 0;">
+
+        <input type="text" name="username"
+               placeholder="Username" required
+               style="width:100%; padding:12px; margin:10px 0;">
+
+        <input type="password" name="password"
+               placeholder="Password" required
+               minlength="8"
+               style="width:100%; padding:12px; margin:10px 0;">
+
+        <select name="role" required
+                style="width:100%; padding:12px; margin:10px 0;">
+            <option value="user">User</option>
+            <option value="agent">Travel Agent</option>
+        </select>
+
+        <button type="submit"
+                style="background:#006457; color:white;
+                       padding:12px; width:100%;
+                       border:none; border-radius:8px;">
+            Register
+        </button>
+
+    </form>
+
+    {% if error %}
+        <p style="color:red;">{{ error }}</p>
+    {% endif %}
+
+    <p>Already have an account?
+        <a href="/login">Login</a>
+    </p>
+
+</div>
+
+{% endblock %}

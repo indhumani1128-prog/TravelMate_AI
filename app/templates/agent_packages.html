@@ -1,0 +1,65 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div style="max-width:1100px; margin:50px auto; padding:20px;">
+
+    <h1 style="text-align:center; color:#006457;">
+        📦 Travel Packages
+    </h1>
+
+    <p style="text-align:center;">
+        Manage your travel packages
+    </p>
+
+    <div style="text-align:right; margin:25px 0;">
+        <a href="/add-package"
+           style="background:#006457; color:white;
+                  padding:12px 20px; border-radius:8px;
+                  text-decoration:none;">
+            + Add New Package
+        </a>
+    </div>
+
+    <div style="overflow-x:auto;">
+        <table border="1" cellpadding="14"
+               style="width:100%; border-collapse:collapse;
+                      background:white; text-align:center;">
+
+            <tr style="background:#006457; color:white;">
+                <th>Package Name</th>
+                <th>Destination</th>
+                <th>Price</th>
+                <th>Duration</th>
+                <th>Description</th>
+            </tr>
+
+            {% for p in packages %}
+            <tr>
+                <td>{{ p["package_name"] }}</td>
+                <td>{{ p["destination"] }}</td>
+                <td>₹{{ p["price"] }}</td>
+                <td>{{ p["duration"] }}</td>
+                <td>{{ p["description"] }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="5">
+                    No travel packages added yet.
+                </td>
+            </tr>
+            {% endfor %}
+
+        </table>
+    </div>
+
+    <p style="text-align:center; margin-top:30px;">
+        <a href="/agent-dashboard">
+            ← Back to Agent Dashboard
+        </a>
+    </p>
+
+</div>
+
+{% endblock %}

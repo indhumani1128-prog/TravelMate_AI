@@ -1,0 +1,160 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+.booking-page {
+    padding: 40px 20px;
+    background: #f2f6fa;
+    min-height: 80vh;
+    font-family: Arial, sans-serif;
+}
+
+.booking-title {
+    text-align: center;
+    color: #123b58;
+    margin-bottom: 10px;
+}
+
+.booking-subtitle {
+    text-align: center;
+    color: #64748b;
+    margin-bottom: 30px;
+}
+
+.booking-container {
+    max-width: 1200px;
+    margin: auto;
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px #00000012;
+    overflow-x: auto;
+}
+
+.booking-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.booking-table th {
+    background: #087e8b;
+    color: white;
+    padding: 15px;
+    text-align: center;
+}
+
+.booking-table td {
+    padding: 14px;
+    text-align: center;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.booking-table tr:hover {
+    background: #eef9fb;
+}
+
+.booking-id {
+    font-weight: bold;
+    color: #2563eb;
+}
+
+.amount {
+    color: #15803d;
+    font-weight: bold;
+}
+
+.status {
+    background: #dcfce7;
+    color: #166534;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+.back-btn {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 12px 25px;
+    background: #ff9800;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+}
+</style>
+
+<section class="booking-page">
+
+    <h1 class="booking-title">
+        ✈ TravelMate AI - Booking History
+    </h1>
+
+    <p class="booking-subtitle">
+        View your travel booking records
+    </p>
+
+    <div class="booking-container">
+
+        <table class="booking-table">
+
+            <thead>
+                <tr>
+                    <th>Booking ID</th>
+                    <th>Name</th>
+                    <th>Destination</th>
+                    <th>Travel Date</th>
+                    <th>Travellers</th>
+                    <th>Total Amount</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for b in bookings %}
+                <tr>
+                    <td class="booking-id">
+                        {{ b["Booking ID"] }}
+                    </td>
+
+                    <td>{{ b["Name"] }}</td>
+
+                    <td>{{ b["Destination"] }}</td>
+
+                    <td>{{ b["Travel Date"] }}</td>
+
+                    <td>{{ b["Travellers"] }}</td>
+
+                    <td class="amount">
+                        ₹{{ b["Total Amount"] }}
+                    </td>
+
+                    <td>
+                        <span class="status">
+                            Recorded
+                        </span>
+                    </td>
+                </tr>
+
+                {% else %}
+                <tr>
+                    <td colspan="7">
+                        No bookings found.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <div style="text-align:center;">
+        <a href="/" class="back-btn">
+            ← Back to Home
+        </a>
+    </div>
+
+</section>
+
+{% endblock %}

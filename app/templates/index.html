@@ -1,0 +1,124 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>Explore The World With TravelMate AI</h1>
+
+        <p>
+            Discover beautiful destinations and
+            plan your dream vacation easily.
+        </p>
+
+        <a href="#planner" class="hero-btn">
+            Plan Your Trip
+        </a>
+
+</div>
+</section>
+
+
+<section class="destinations" id="destinations">
+    <h2>Popular Travel Destinations</h2>
+
+    <div class="destination-container">
+
+        <!-- Goa -->
+        <a href="{{ url_for('results', destination='Goa') }}"
+           class="destination-link">
+            <div class="card">
+                <img src="{{ url_for('static', filename='images/goa.jpg') }}"
+                     alt="Goa">
+                <h3>Goa</h3>
+                <p>Beautiful Beaches</p>
+                <span>View Packages →</span>
+            </div>
+        </a>
+
+        <!-- Ooty -->
+        <a href="{{ url_for('results', destination='Ooty') }}"
+           class="destination-link">
+            <div class="card">
+                <img src="{{ url_for('static', filename='images/ooty.jpg') }}"
+                     alt="Ooty">
+                <h3>Ooty</h3>
+                <p>Beautiful Hill Station</p>
+                <span>View Packages →</span>
+            </div>
+        </a>
+
+        <!-- Agra -->
+        <a href="{{ url_for('results', destination='Agra') }}"
+           class="destination-link">
+            <div class="card">
+                <img src="{{ url_for('static', filename='images/agra.jpg') }}"
+                     alt="Agra">
+                <h3>Agra</h3>
+                <p>Historical Destination</p>
+                <span>View Packages →</span>
+            </div>
+        </a>
+
+    </div>
+</section>
+
+
+<section class="planner" id="planner">
+    <h2>Plan Your Dream Trip</h2>
+
+    <form method="GET" action="/results">
+
+        <input type="text"
+               name="destination"
+               placeholder="Enter Destination"
+               required>
+
+        <input type="number"
+               name="budget"
+               placeholder="Budget in INR"
+               min="1"
+               required>
+
+        <input type="number"
+               name="days"
+               placeholder="Number of Days"
+               min="1"
+               required>
+
+        <button type="submit">Find My Trip</button>
+
+    </form>
+</section>
+
+
+<section id="packages" style="text-align:center; padding:40px;">
+    <h2>Find Your Travel Package</h2>
+
+    <form method="GET" action="/results">
+        <input type="number"
+               name="budget"
+               placeholder="Enter Budget in Rs"
+               min="0"
+               required>
+
+        <button type="submit">Search</button>
+    </form>
+
+    <h2 id="packages">Available Packages</h2>
+
+    {% for p in packages %}
+    <div style="padding:15px; margin:10px; border:1px solid gray;">
+        <h3>{{ p.destination }}</h3>
+        <p>State: {{ p.state }}</p>
+        <p>Days: {{ p.days }}</p>
+        <p>Price: Rs. {{ p.price }}</p>
+    </div>
+    {% else %}
+    <p>No packages found for this budget.</p>
+    {% endfor %}
+</section>
+
+
+{% endblock %}

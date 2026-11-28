@@ -1,0 +1,99 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+.user-dashboard {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 20px;
+    text-align: center;
+}
+
+.user-dashboard h1 {
+    color: #006457;
+}
+
+.user-card-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.user-image-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    text-decoration: none;
+    color: #222;
+    box-shadow: 0 4px 12px #0002;
+    transition: transform 0.3s;
+}
+
+.user-image-card:hover {
+    transform: translateY(-5px);
+}
+
+.user-image-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+
+.user-image-card h2 {
+    margin: 15px 0 8px;
+}
+
+.user-image-card p {
+    padding: 0 15px 20px;
+}
+
+@media (max-width: 650px) {
+    .user-card-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+
+<div class="user-dashboard">
+
+    <h1>✈ Welcome to TravelMate AI</h1>
+    <p>Explore destinations and manage your bookings</p>
+
+    <div class="user-card-grid">
+
+        <a href="{{ url_for('home') }}"
+           class="user-image-card">
+            <img src="{{ url_for('static', filename='images/india.jpg') }}">
+            <h2>🇮🇳 Indian Packages</h2>
+            <p>Explore beautiful places in India</p>
+        </a>
+
+        <a href="/international"
+           class="user-image-card">
+            <img src="{{ url_for('static', filename='images/international.jpg') }}">
+            <h2>🌍 International Packages</h2>
+            <p>Discover worldwide destinations</p>
+        </a>
+
+        <a href="/history"
+           class="user-image-card">
+            <img src="{{ url_for('static', filename='images/mybookings.jpg') }}">
+            <h2>🎫 My Bookings</h2>
+            <p>View your travel bookings</p>
+        </a>
+
+        <a href="/history"
+           class="user-image-card">
+            <img src="{{ url_for('static', filename='images/history.jpg') }}">
+            <h2>📋 Booking History</h2>
+            <p>View your previous booking records</p>
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

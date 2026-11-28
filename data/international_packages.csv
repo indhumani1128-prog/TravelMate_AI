@@ -1,0 +1,11 @@
+id,country,destination,days,price,hotel,room_type,meals,pickup,drop,driver,vehicle,refund_policy
+1,UAE,Dubai,5,55000,Dubai City Hotel,Deluxe,Breakfast,Dubai Airport,Dubai Airport,Airport Transfer Driver,Sedan,50 percent refund before 14 days
+2,Singapore,Singapore,4,48000,Marina City Stay,Standard,Breakfast,Changi Airport,Changi Airport,Airport Transfer Driver,Sedan,50 percent refund before 14 days
+3,Thailand,Bangkok,5,42000,Bangkok Grand Stay,Deluxe,Breakfast,Suvarnabhumi Airport,Suvarnabhumi Airport,Airport Transfer Driver,SUV,50 percent refund before 14 days
+4,Malaysia,Kuala Lumpur,4,38000,KL Central Hotel,Standard,Breakfast,KL International Airport,KL International Airport,Airport Transfer Driver,Sedan,50 percent refund before 14 days
+5,Maldives,Malé,4,75000,Island Beach Resort,Deluxe,Breakfast,Velana International Airport,Velana International Airport,Resort Transfer Coordinator,Resort Transfer,25 percent refund before 21 days
+6,Indonesia,Bali,5,52000,Bali Garden Resort,Deluxe,Breakfast,Ngurah Rai Airport,Ngurah Rai Airport,Airport Transfer Driver,SUV,50 percent refund before 14 days
+7,France,Paris,6,120000,Paris Central Hotel,Standard,Breakfast,Charles de Gaulle Airport,Charles de Gaulle Airport,Airport Transfer Driver,Sedan,25 percent refund before 21 days
+8,Switzerland,Lucerne,6,150000,Alpine Lake Hotel,Deluxe,Breakfast,Zurich Airport,Zurich Airport,Airport Transfer Driver,Van,25 percent refund before 21 days
+9,Japan,Tokyo,6,110000,Tokyo City Hotel,Standard,Breakfast,Haneda Airport,Haneda Airport,Airport Transfer Driver,Sedan,50 percent refund before 14 days
+10,United Kingdom,London,5,125000,London Bridge Hotel,Deluxe,Breakfast,Heathrow Airport,Heathrow Airport,Airport Transfer Driver,Sedan,25 percent refund before 21 days

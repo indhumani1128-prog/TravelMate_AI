@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section style="text-align:center; padding:40px;">
+    <h1>International Travel Packages</h1>
+    <p>Explore 10 international destinations</p>
+
+<h2>Find Your International Trip</h2>
+
+
+
+<form method="GET" action="/international">
+
+    <input
+        type="text"
+        name="country"
+        placeholder="Enter Country or Destination"
+    >
+
+    <button type="submit">
+        Search Trips
+    </button>
+
+</form>
+
+<hr>
+
+<div class="international-grid">
+    {% for p in packages %}
+        <div class="international-card">
+        <a href="/international?country={{ p.destination|urlencode }}"
+   style="text-decoration:none; color:inherit;">
+
+    <img
+        src="{{ url_for('static', filename='images/' + p.destination|lower|replace('é', 'e')|replace(' ', '_') + '.jpg') }}"
+        alt="{{ p.destination }}"
+        style="width:100%; height:220px; object-fit:cover; border-radius:10px; cursor:pointer;"
+    >
+
+    <h2>{{ p.country }} - {{ p.destination }}</h2>
+
+</a>
+{% if not searched %}
+
+<a href="/international?country={{ p.destination|urlencode }}"
+   style="display:inline-block;
+          background:#095e55;
+          color:white;
+          padding:10px 25px;
+          border-radius:8px;
+          text-decoration:none;
+          margin-top:12px;">
+
+    View Package →
+
+</a>
+
+{% endif %}
+        {% if searched %}
+
+        <p>Days: {{ p.days }}</p>
+        <p>Price per Person: ₹{{ p.price }}</p>
+        <p>Hotel: {{ p.hotel }}</p>
+        <p>Room Type: {{ p.room_type }}</p>
+        <p>Meals: {{ p.meals }}</p>
+        <p>Pickup: {{ p.pickup }}</p>
+        <p>Drop: {{ p.drop }}</p>
+        <p>Driver: {{ p.driver }}</p>
+        <p>Vehicle: {{ p.vehicle }}</p>
+        <p>Refund Policy: {{ p.refund_policy }}</p>
+
+        <a href="{{ url_for('international_booking', destination=p.destination) }}"
+           style="display:inline-block; background:green; color:white;
+                  padding:12px 24px; border-radius:8px;
+                  text-decoration:none; margin-top:12px;">
+            Book Now
+        </a>
+
+        {% endif %}
+
+    </div>
+
+    {% endfor %}
+
+</div>
+</section>
+
+{% endblock %}
+
+

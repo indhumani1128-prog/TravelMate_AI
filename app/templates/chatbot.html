@@ -1,0 +1,31 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<section style="text-align:center; padding:40px;">
+
+    <h1>AI Travel Assistant Chatbot</h1>
+
+    <p>Ask me about travel destinations!</p>
+
+    <form method="POST" action="/chatbot">
+
+        <input
+            type="text"
+            name="question"
+            placeholder="Ask about Dubai, Ooty..."
+            required
+        >
+
+        <button type="submit">Ask AI</button>
+
+    </form>
+{% if answer_html %}
+    <div class="ai-answer">
+        {{ answer_html | safe }}
+    </div>
+{% endif %}
+</section>
+
+{% endblock %}
